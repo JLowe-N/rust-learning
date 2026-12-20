@@ -1,0 +1,7 @@
+{
+    "rust-analyzer.linkedProjects": [
+        "Cargo.toml",
+        "rustlings/Cargo.toml"
+    ],
+    "rust-analyzer.check.command": "clippy"
+}
