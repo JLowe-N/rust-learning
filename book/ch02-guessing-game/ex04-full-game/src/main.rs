@@ -25,7 +25,7 @@ use std::cmp::Ordering;
 use rand::Rng;
 
 fn main() {
-    println!("Guess a number!");
+    eprintln!("Guess a number!");
     let secret_number: u32 = match std::env::var("GUESS_SECRET") {
         Ok(s) => s.parse().expect("GUESS_SECRET must be a number"),
         Err(_) => rand::thread_rng().gen_range(1..=100),
