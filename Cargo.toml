@@ -40,6 +40,7 @@ members = [
     "book/ch06-enums/ex05-if-let-else",
     "book/ch06-enums/ex06-traffic-light",
     "book/ch06-enums/ex07-calculator",
+    "projects/p1-text-stats",
 ]
 exclude = ["rustlings"]
 
