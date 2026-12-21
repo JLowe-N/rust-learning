@@ -16,4 +16,6 @@ fn main() {
     let released = 2015;
     let current = 2026;
     // Print the two lines here.
+    println!("Rust 1.0 was released in {released}");
+    println!("That is {} years before {current}", current-released);
 }

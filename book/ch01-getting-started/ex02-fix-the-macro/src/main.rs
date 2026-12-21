@@ -8,5 +8,5 @@
 //! Check it with: cargo test -p ch01-ex02
 
 fn main() {
-    println("Hello, Cargo!")
+    println!("Hello, Cargo!")
 }

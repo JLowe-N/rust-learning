@@ -8,4 +8,5 @@
 
 fn main() {
     // Print the greeting here.
+    println!("Hello, world!")
 }
