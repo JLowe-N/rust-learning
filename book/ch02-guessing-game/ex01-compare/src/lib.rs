@@ -10,5 +10,5 @@
 use std::cmp::Ordering;
 
 pub fn compare(guess: u32, secret: u32) -> Ordering {
-    todo!()
+    guess.cmp(&secret)
 }

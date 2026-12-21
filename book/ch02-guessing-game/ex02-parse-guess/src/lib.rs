@@ -11,5 +11,5 @@
 use std::num::ParseIntError;
 
 pub fn parse_guess(input: &str) -> Result<u32, ParseIntError> {
-    todo!()
+    input.trim().parse()
 }

@@ -11,9 +11,23 @@
 //! Use `loop` or `for`, `match` and `cmp`, as in the book.
 //!
 //! Check it with: cargo test -p ch02-ex03
+use std::cmp::Ordering;
 
 pub fn play(secret: u32, lines: &[&str]) -> Vec<String> {
     let mut messages = Vec::new();
-    // Your loop here.
+    for line in lines {
+        let guess: u32 = match line.trim().parse() {
+            Ok(num) => num,
+            Err(_) => continue,
+        };
+        match guess.cmp(&secret) {
+            Ordering::Less => messages.push("Too small!".to_string()),
+            Ordering::Greater => messages.push("Too big!".to_string()),
+            Ordering::Equal => {
+                messages.push("You win!".to_string());
+                break
+            },
+        }
+    }
     messages
 }

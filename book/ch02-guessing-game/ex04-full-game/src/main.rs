@@ -20,9 +20,42 @@
 //! Play it with `cargo run -p ch02-ex04`.
 //!
 //! Check it with: cargo test -p ch02-ex04
-
+use std::io;
+use std::cmp::Ordering;
 use rand::Rng;
 
 fn main() {
-    // Your game here.
+    println!("Guess a number!");
+    let secret_number: u32 = match std::env::var("GUESS_SECRET") {
+        Ok(s) => s.parse().expect("GUESS_SECRET must be a number"),
+        Err(_) => rand::thread_rng().gen_range(1..=100),
+    };
+    // eprintln!("Secret is {}", secret_number.to_string());
+    loop {
+        let mut guess: String = String::new();
+        let bytes = io::stdin()
+        .read_line(&mut guess)
+        .expect("Failed to read line");
+        
+        if bytes == 0 {
+            break; // no more input
+        }
+
+        let guess: u32 = match guess.trim().parse() {
+            Ok(num) => num,
+            Err(_) => {
+                eprintln!("Failed to parse num from string");
+                continue
+            },
+        };
+
+        match guess.cmp(&secret_number) {
+            Ordering::Less => println!("Too small!"),
+            Ordering::Greater => println!("Too big!"),
+            Ordering::Equal => {
+                println!("You win!");
+                break
+            }
+        }
+    }
 }
